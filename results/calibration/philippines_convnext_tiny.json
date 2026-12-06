@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "model_id": "philippines_convnext_tiny",
+  "checkpoint_sha256": "f25d53c57e613d6ff454bf358ce70c1c73b586c0966ef29bcf9247e49ffd87cb",
+  "class_names": [
+    "Cropland",
+    "Forest",
+    "Grassland",
+    "Highway",
+    "Industrial",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "method": "temperature_scaling",
+  "temperature": 1.8243332676552173,
+  "recommended": true,
+  "reason": "This profile improved held-out NLL and met the documented stability checks.",
+  "report": {
+    "validation_count": 755,
+    "evaluation_count": 756,
+    "validation_class_counts": {
+      "Cropland": 123,
+      "Forest": 214,
+      "Grassland": 34,
+      "Highway": 26,
+      "Industrial": 9,
+      "Residential": 75,
+      "River": 172,
+      "SeaLake": 102
+    },
+    "evaluation_class_counts": {
+      "Cropland": 151,
+      "Forest": 249,
+      "Grassland": 33,
+      "Highway": 14,
+      "Industrial": 17,
+      "Residential": 61,
+      "River": 122,
+      "SeaLake": 109
+    },
+    "evaluation_independent": true,
+    "optimizer_boundary": false,
+    "validation_geographic_groups": 6,
+    "evaluation_geographic_groups": 8,
+    "original": {
+      "accuracy": 0.9867724867724867,
+      "nll": 0.1293807622346451,
+      "ece": 0.013049418780641975,
+      "brier": 0.02644882149016556,
+      "mean_confidence": 0.9990982765711783,
+      "confidence_gap": 0.012325789798691549,
+      "bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 1,
+          "mean_confidence": 0.7264682448226907,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 755,
+          "mean_confidence": 0.9994593759509776,
+          "accuracy": 0.9867549668874173
+        }
+      ],
+      "per_class": [
+        {
+          "class_name": "Cropland",
+          "support": 151,
+          "mean_confidence": 0.99904067065415,
+          "accuracy": 1.0
+        },
+        {
+          "class_name": "Forest",
+          "support": 249,
+          "mean_confidence": 0.9999846802547145,
+          "accuracy": 0.9959839357429718
+        },
+        {
+          "class_name": "Grassland",
+          "support": 33,
+          "mean_confidence": 0.9912545135683415,
+          "accuracy": 0.9393939393939394
+        },
+        {
+          "class_name": "Highway",
+          "support": 14,
+          "mean_confidence": 0.9996344295319615,
+          "accuracy": 0.8571428571428571
+        },
+        {
+          "class_name": "Industrial",
+          "support": 17,
+          "mean_confidence": 0.9999901067306683,
+          "accuracy": 0.9411764705882353
+        },
+        {
+          "class_name": "Residential",
+          "support": 61,
+          "mean_confidence": 0.9999755243737798,
+          "accuracy": 1.0
+        },
+        {
+          "class_name": "River",
+          "support": 122,
+          "mean_confidence": 0.9993049961985117,
+          "accuracy": 0.9918032786885246
+        },
+        {
+          "class_name": "SeaLake",
+          "support": 109,
+          "mean_confidence": 0.9985976251097908,
+          "accuracy": 0.9724770642201835
+        }
+      ]
+    },
+    "calibrated": {
+      "accuracy": 0.9867724867724867,
+      "nll": 0.07918933396649352,
+      "ece": 0.0074181790045803175,
+      "brier": 0.02592920375744184,
+      "mean_confidence": 0.9916218954738015,
+      "confidence_gap": 0.004849408701314761,
+      "bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 2,
+          "mean_confidence": 0.6528710278771032,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 1,
+          "mean_confidence": 0.7232627696114683,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 4,
+          "mean_confidence": 0.8512673773257683,
+          "accuracy": 0.75
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 749,
+          "mean_confidence": 0.993634283903238,
+          "accuracy": 0.9879839786381842
+        }
+      ],
+      "per_class": [
+        {
+          "class_name": "Cropland",
+          "support": 151,
+          "mean_confidence": 0.9879600174492926,
+          "accuracy": 1.0
+        },
+        {
+          "class_name": "Forest",
+          "support": 249,
+          "mean_confidence": 0.9972465982673274,
+          "accuracy": 0.9959839357429718
+        },
+        {
+          "class_name": "Grassland",
+          "support": 33,
+          "mean_confidence": 0.9742738498939618,
+          "accuracy": 0.9393939393939394
+        },
+        {
+          "class_name": "Highway",
+          "support": 14,
+          "mean_confidence": 0.9861408533999637,
+          "accuracy": 0.8571428571428571
+        },
+        {
+          "class_name": "Industrial",
+          "support": 17,
+          "mean_confidence": 0.9968325874449386,
+          "accuracy": 0.9411764705882353
+        },
+        {
+          "class_name": "Residential",
+          "support": 61,
+          "mean_confidence": 0.9973451261743119,
+          "accuracy": 1.0
+        },
+        {
+          "class_name": "River",
+          "support": 122,
+          "mean_confidence": 0.9887911254896086,
+          "accuracy": 0.9918032786885246
+        },
+        {
+          "class_name": "SeaLake",
+          "support": 109,
+          "mean_confidence": 0.9889546274106126,
+          "accuracy": 0.9724770642201835
+        }
+      ]
+    },
+    "confidence_interpretation": "Overconfident on the evaluated split",
+    "validation_sensitivity": {
+      "unit": "geographic group",
+      "trials": [
+        {
+          "validation_fit_count": 241,
+          "held_out_count": 514,
+          "temperature": 1.6946614211005124,
+          "optimizer_boundary": false
+        },
+        {
+          "validation_fit_count": 612,
+          "held_out_count": 143,
+          "temperature": 1.7976721111938887,
+          "optimizer_boundary": false
+        },
+        {
+          "validation_fit_count": 750,
+          "held_out_count": 5,
+          "temperature": 1.8251000932816286,
+          "optimizer_boundary": false
+        },
+        {
+          "validation_fit_count": 687,
+          "held_out_count": 68,
+          "temperature": 1.8750717602041658,
+          "optimizer_boundary": false
+        },
+        {
+          "validation_fit_count": 742,
+          "held_out_count": 13,
+          "temperature": 1.8298342662360554,
+          "optimizer_boundary": false
+        },
+        {
+          "validation_fit_count": 743,
+          "held_out_count": 12,
+          "temperature": 1.8305366408244232,
+          "optimizer_boundary": false
+        }
+      ]
+    },
+    "evaluation_nll_change_95_interval": [
+      -0.16172603414783512,
+      -0.01598928083271724
+    ],
+    "original_confidence_gap_95_interval": [
+      0.005349378503170212,
+      0.02476792302924883
+    ],
+    "ece_bins": 10,
+    "uncertainty_basis": "Geographic-group bootstrap sensitivity",
+    "audit_source": "philippines_5037_calibration_audit.json",
+    "audit_sha256": "2978118b44d01d52b2c18ab9ee569a30cc17a3927b0b926c3e6b6b92018709cf",
+    "reliability_url": "/api/calibration/philippines_convnext_tiny/reliability.png"
+  }
+}

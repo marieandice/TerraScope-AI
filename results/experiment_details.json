@@ -1,0 +1,47 @@
+{
+  "project": "TerraScope AI",
+  "dataset": "EuroSAT RGB / Kaggle apollo2506/eurosat-dataset",
+  "original_rgb_images": 27000,
+  "classes": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "split_counts": {
+    "train": 18900,
+    "validation": 4050,
+    "test": 4050
+  },
+  "seed": 42,
+  "image_size": 160,
+  "pretrained_backbone": "torchvision ResNet50_Weights.IMAGENET1K_V2",
+  "baseline": "SmallCNN, random initialization",
+  "best_val_resnet": 0.9661728395061728,
+  "best_val_baseline": 0.7177777777777777,
+  "test_results": [
+    {
+      "Model": "Baseline CNN",
+      "Accuracy": 0.7358024691358025,
+      "Macro Precision": 0.7398187311912716,
+      "Macro Recall": 0.7315111111111111,
+      "Macro F1": 0.7131759061934194,
+      "Training seconds": 252.6105885559998
+    },
+    {
+      "Model": "ResNet50",
+      "Accuracy": 0.971604938271605,
+      "Macro Precision": 0.9709438036237195,
+      "Macro Recall": 0.9716000000000001,
+      "Macro F1": 0.9709259550240589,
+      "Training seconds": 430.65320471200016
+    }
+  ],
+  "limitation": "EuroSAT covers European Sentinel-2 image patches; results may not generalize to all locations. Random splitting may overestimate geographic generalization."
+}

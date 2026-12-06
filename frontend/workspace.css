@@ -1,0 +1,31 @@
+.researcher-access-card {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+  padding: 13px;
+}
+.researcher-access-card > .icon { width: 27px; height: 27px; color: var(--accent); }
+.researcher-access-card h2 { margin: 0; font-size: 1rem; }
+.researcher-access-card p { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.4; }
+.researcher-access-card .button { width: 100%; }
+.researcher-approval { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.researcher-approval .icon { width: 14px; height: 14px; flex: none; }
+.ph-personal-places { padding: 12px 18px; border-top: 1px solid var(--line); }
+.ph-personal-places h3, .ph-place-dialog h2 { margin: 0 0 8px; font-size: 1rem; }
+.ph-personal-places ul { list-style: none; max-height: 17rem; margin: 0; padding: 0 8px 0 0; overflow: auto; }
+.ph-personal-places li { display: flex; align-items: start; justify-content: space-between; gap: 10px; padding: 6px 0; }
+.ph-personal-places li + li { border-top: 1px solid var(--line); }
+.ph-personal-places p { margin: 4px 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.researcher-monitor-table { margin-top: 12px; }
+.researcher-monitor-table th, .researcher-monitor-table td { white-space: nowrap; }
+.researcher-monitor-name { display: flex; align-items: center; gap: 8px; }
+.researcher-monitor-name .staff-avatar { width: 30px; height: 30px; }
+.staff-user-dialog.researcher-monitor-dialog { width: min(780px, calc(100% - 24px)); }
+.researcher-monitor-dialog h3 { margin: 18px 0 8px; font-size: 1rem; }
+.researcher-monitor-dialog [data-monitor-details] { margin-top: 14px; }
+.researcher-monitor-dialog .table-wrap { max-height: 18rem; }
+.gradcam-saved-image { display: block; max-width: 100%; max-height: 70vh; margin: 8px auto; }
+form[data-history-search] { margin-bottom: 12px; }
+.dashboard-personal { display: grid; gap: 8px; margin-bottom: 12px; }
+.dashboard-personal .contribution-stats { grid-template-columns: repeat(auto-fit, minmax(125px,1fr)); }

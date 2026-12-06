@@ -1,0 +1,35 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="TerraScope AI Preview" Manufacturer="TerraScope AI Project" Version="0.1.0"
+           UpgradeCode="{5EB63292-8B25-426D-AAEF-DA855874D9EF}" Scope="perUser" Language="1033">
+    <MajorUpgrade DowngradeErrorMessage="A newer TerraScope AI Preview is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="TerraScopeIcon" SourceFile="$(var.AppIcon)" />
+    <Property Id="ARPPRODUCTICON" Value="TerraScopeIcon" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="LocalPrograms" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="TerraScope AI Preview" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="ApplicationFiles" Title="TerraScope AI" Level="1">
+      <ComponentGroupRef Id="PreviewFiles" />
+    </Feature>
+    <Feature Id="Shortcuts" Title="Desktop and Start Menu shortcuts" Level="1">
+      <Component Directory="ProgramMenuFolder">
+        <Shortcut Id="TerraScopeStart" Name="TerraScope AI Preview" Target="[#TerraScopeHost]"
+                  WorkingDirectory="INSTALLFOLDER" Icon="TerraScopeIcon" />
+        <RegistryValue Root="HKCU" Key="Software\TerraScope AI Preview" Name="StartMenuShortcut"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+      <Component Directory="DesktopFolder">
+        <Shortcut Id="TerraScopeDesktop" Name="TerraScope AI Preview" Target="[#TerraScopeHost]"
+                  WorkingDirectory="INSTALLFOLDER" Icon="TerraScopeIcon" />
+        <RegistryValue Root="HKCU" Key="Software\TerraScope AI Preview" Name="DesktopShortcut"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </Feature>
+  </Package>
+</Wix>

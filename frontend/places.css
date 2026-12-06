@@ -1,0 +1,14 @@
+.place-search { position: relative; min-width: 0; }
+.place-search > label { display: block; margin-bottom: 6px; color: #cee2d9; font-size: 12px; font-weight: 650; }
+.place-search input { width: 100%; min-width: 0; min-height: 38px; padding: 8px 11px; border: 1px solid #3d6b5b; border-radius: 7px; background: #132a23; color: var(--ink); font-size: 12px; }
+.place-search input::placeholder { color: #9cb5ad; }
+.place-search input:focus { outline: 2px solid #98d2b9; outline-offset: 1px; }
+.place-search input:disabled { opacity: .55; }
+.place-options { position: absolute; z-index: 1200; top: 100%; left: 0; right: 0; margin: 4px 0 0; padding: 5px; max-height: 265px; overflow: auto; list-style: none; border: 1px solid #569881; border-radius: 8px; background: #132922; box-shadow: 0 9px 23px #0008; }
+.place-options li { display: grid; gap: 4px; padding: 9px 10px; border-radius: 5px; cursor: pointer; }
+.place-options li:hover, .place-options li[aria-selected="true"] { background: #224439; }
+.place-options strong { color: #f1fbf7; font-size: 12px; font-weight: 650; }
+.place-options span { color: #b9cdc5; font-size: 11px; line-height: 1.4; }
+.place-search-hint { display: block; margin-top: 6px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.place-source { display: inline-block; margin-top: 5px; font-size: 10px; color: #a8c9bb; }
+.place-source a { text-decoration: underline; text-underline-offset: 2px; }

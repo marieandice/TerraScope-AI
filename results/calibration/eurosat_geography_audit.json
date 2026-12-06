@@ -1,0 +1,17 @@
+{
+  "counterpart_source": "Kaggle apollo2506/eurosat-dataset multispectral counterparts by exact class and filename stem",
+  "footprints_checked": 27000,
+  "projection": "EPSG:3035",
+  "projected_edge_tolerance_meters": 0.1,
+  "overlapping_pair_counts": {
+    "test/train": 183,
+    "test/validation": 35,
+    "train/validation": 158
+  },
+  "affected_image_counts": {
+    "train": 322,
+    "validation": 170,
+    "test": 199
+  },
+  "spatial_limitation": "Footprint overlaps measure direct spatial reuse. Nearby nonoverlapping images may still share acquisition or geographic context."
+}

@@ -1,0 +1,12 @@
+{
+  "name": "grouped_partial",
+  "mode": "grouped",
+  "tta": false,
+  "accuracy": 0.9880794701986755,
+  "balanced_accuracy": 0.9895744299967643,
+  "macro_precision": 0.9742880405223875,
+  "macro_recall": 0.9895744299967643,
+  "macro_f1": 0.9812893218030945,
+  "weighted_f1": 0.9882588594256853,
+  "path": "/kaggle/working/TerraScope_5037_8Class_Fresh_70_15_15_20261202_153948_376064/checkpoints/ph_grouped_partial.pth"
+}

@@ -1,0 +1,63 @@
+{
+  "dataset": "EuroSAT RGB",
+  "original_images": 27000,
+  "split": {
+    "train": 18900,
+    "validation": 4050,
+    "test": 4050
+  },
+  "split_sha256": "245acbfc700dac9c6301a85b8802bedc3592ff80120feef253f9d3ec645afd3c",
+  "seed": 42,
+  "models_trained_here": {
+    "resnet18": "torchvision ResNet18_Weights.IMAGENET1K_V1",
+    "vit_b_16": "torchvision ViT_B_16_Weights.IMAGENET1K_V1"
+  },
+  "comparability_note": "All model results use the same held-out image filenames and correct checkpoint preprocessing.",
+  "caution": "ImageNet pretrained then EuroSAT trained models, NOT the previously EuroSAT-trained Hugging Face checkpoints. Random image split may overstate transfer to different geographic regions.",
+  "test_metrics": [
+    {
+      "Model": "ResNet-50",
+      "Accuracy": 0.971604938271605,
+      "Macro Precision": 0.9709438036237195,
+      "Macro Recall": 0.9716000000000001,
+      "Macro F1": 0.9709259550240589,
+      "Number of test images": 4050,
+      "Best validation accuracy": 0.9661728395061728,
+      "Image size": 160,
+      "Training time (seconds)": NaN
+    },
+    {
+      "Model": "ViT-B/16",
+      "Accuracy": 0.9644444444444444,
+      "Macro Precision": 0.9632828740640609,
+      "Macro Recall": 0.9635555555555555,
+      "Macro F1": 0.9633482646601058,
+      "Number of test images": 4050,
+      "Best validation accuracy": 0.9575308641975309,
+      "Image size": 224,
+      "Training time (seconds)": 410.1752698529999
+    },
+    {
+      "Model": "ResNet-18",
+      "Accuracy": 0.9437037037037037,
+      "Macro Precision": 0.9460848852926057,
+      "Macro Recall": 0.9412444444444444,
+      "Macro F1": 0.9421602046850385,
+      "Number of test images": 4050,
+      "Best validation accuracy": 0.9308641975308642,
+      "Image size": 160,
+      "Training time (seconds)": 1649.2392569439999
+    },
+    {
+      "Model": "Baseline CNN",
+      "Accuracy": 0.7358024691358025,
+      "Macro Precision": 0.7398187311912716,
+      "Macro Recall": 0.7315111111111111,
+      "Macro F1": 0.7131759061934194,
+      "Number of test images": 4050,
+      "Best validation accuracy": 0.7177777777777777,
+      "Image size": 160,
+      "Training time (seconds)": NaN
+    }
+  ]
+}

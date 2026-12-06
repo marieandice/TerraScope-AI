@@ -1,0 +1,255 @@
+{
+  "model_id": "philippines_convnext_tiny",
+  "training_domain": "Philippine Sentinel-2 RGB",
+  "checkpoint": "terrascope_v3_selected.pth",
+  "checkpoint_sha256": "8bde294e128d59bede842a24c9b142ab43fa12bdf0af02043bd5e5fa089d2071",
+  "workbook_sha256": "e53d83bd03f645d5347105b2a5197f4da6414c4adb3f37fc4746255e25554f25",
+  "frozen_manifest_sha256": "0c78751751623ae0fa3d732f9389111d4d8a597ca51cf42ac55de20486156435",
+  "run_archive": "TerraScope Final 100%.zip",
+  "image_archive": "TerraScope_PH_Reviewed_Dataset_855_Residential_Reverified.zip",
+  "class_order": [
+    "Cropland",
+    "Forest",
+    "Grassland",
+    "Highway",
+    "Industrial",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "mode": "grouped logits via logsumexp over ten-head outputs",
+  "tta": false,
+  "preprocessing": {
+    "input_pixels": 224,
+    "resize": "bicubic",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "counts": {
+    "train": {
+      "Cropland": 64,
+      "Forest": 22,
+      "Grassland": 38,
+      "Highway": 37,
+      "Industrial": 35,
+      "Residential": 28,
+      "River": 101,
+      "SeaLake": 33
+    },
+    "validation": {
+      "Cropland": 9,
+      "Forest": 5,
+      "Grassland": 11,
+      "Highway": 6,
+      "Industrial": 6,
+      "Residential": 16,
+      "River": 12,
+      "SeaLake": 8
+    },
+    "test": {
+      "Cropland": 14,
+      "Forest": 13,
+      "Grassland": 24,
+      "Highway": 18,
+      "Industrial": 6,
+      "Residential": 9,
+      "River": 11,
+      "SeaLake": 10
+    }
+  },
+  "geo_groups_by_split": {
+    "train": 18,
+    "validation": 2,
+    "test": 6
+  },
+  "geo_groups_by_split_class": {
+    "train": {
+      "Cropland": 5,
+      "Forest": 5,
+      "Grassland": 3,
+      "Highway": 6,
+      "Industrial": 3,
+      "Residential": 4,
+      "River": 9,
+      "SeaLake": 4
+    },
+    "validation": {
+      "Cropland": 1,
+      "Forest": 1,
+      "Grassland": 1,
+      "Highway": 1,
+      "Industrial": 1,
+      "Residential": 1,
+      "River": 1,
+      "SeaLake": 1
+    },
+    "test": {
+      "Cropland": 1,
+      "Forest": 1,
+      "Grassland": 1,
+      "Highway": 1,
+      "Industrial": 1,
+      "Residential": 1,
+      "River": 1,
+      "SeaLake": 3
+    }
+  },
+  "matched_rgb_pixel_hashes": 536,
+  "cross_split_checks": [
+    {
+      "splits": [
+        "train",
+        "validation"
+      ],
+      "minimum_center_distance_m": 30764.3,
+      "center_pairs_within_5200m": 0,
+      "potential_640m_footprint_overlap_pairs": 0,
+      "shared_manifest_keys": {
+        "geo_group": 0,
+        "seed_area": 0,
+        "source_tile_id": 0,
+        "product_id": 0,
+        "mgrs_tile": 0,
+        "assistant_scene_family": 0,
+        "pixel_sha256": 0,
+        "patch_id": 0
+      }
+    },
+    {
+      "splits": [
+        "train",
+        "test"
+      ],
+      "minimum_center_distance_m": 7277.1,
+      "center_pairs_within_5200m": 0,
+      "potential_640m_footprint_overlap_pairs": 0,
+      "shared_manifest_keys": {
+        "geo_group": 0,
+        "seed_area": 0,
+        "source_tile_id": 0,
+        "product_id": 0,
+        "mgrs_tile": 0,
+        "assistant_scene_family": 0,
+        "pixel_sha256": 0,
+        "patch_id": 0
+      }
+    },
+    {
+      "splits": [
+        "validation",
+        "test"
+      ],
+      "minimum_center_distance_m": 167588.1,
+      "center_pairs_within_5200m": 0,
+      "potential_640m_footprint_overlap_pairs": 0,
+      "shared_manifest_keys": {
+        "geo_group": 0,
+        "seed_area": 0,
+        "source_tile_id": 0,
+        "product_id": 0,
+        "mgrs_tile": 0,
+        "assistant_scene_family": 0,
+        "pixel_sha256": 0,
+        "patch_id": 0
+      }
+    }
+  ],
+  "original_notebook_cross_split_checks": [
+    {
+      "check": "geo_group",
+      "cross_split_conflicts": "0"
+    },
+    {
+      "check": "seed_area",
+      "cross_split_conflicts": "0"
+    },
+    {
+      "check": "source_tile_id",
+      "cross_split_conflicts": "0"
+    },
+    {
+      "check": "product_id",
+      "cross_split_conflicts": "0"
+    },
+    {
+      "check": "mgrs_tile",
+      "cross_split_conflicts": "0"
+    },
+    {
+      "check": "assistant_scene_family",
+      "cross_split_conflicts": "0"
+    },
+    {
+      "check": "pixel_sha256",
+      "cross_split_conflicts": "0"
+    },
+    {
+      "check": "nearby_pairs",
+      "cross_split_conflicts": "0"
+    }
+  ],
+  "previous_run_overlap": [
+    {
+      "archive": "TerraScope_855_8Class_20261125_205329_089772_Results.zip",
+      "shared_patch_ids_current_vs_earlier": {
+        "train": {
+          "train": 337,
+          "validation": 0,
+          "test": 12
+        },
+        "validation": {
+          "train": 0,
+          "validation": 72,
+          "test": 0
+        },
+        "test": {
+          "train": 21,
+          "validation": 0,
+          "test": 82
+        }
+      },
+      "shared_test_ids_with_changed_remapped_label": 5,
+      "earlier_test_ids_with_review_updates_in_current_eligible_set": 5,
+      "earlier_test_ids_with_review_updates_in_current_test_set": 5
+    },
+    {
+      "archive": "TerraScope_V3_20261124_145109_924800_Results.zip",
+      "shared_patch_ids_current_vs_earlier": {
+        "train": {
+          "train": 176,
+          "validation": 42,
+          "test": 38
+        },
+        "validation": {
+          "train": 8,
+          "validation": 5,
+          "test": 41
+        },
+        "test": {
+          "train": 72,
+          "validation": 10,
+          "test": 1
+        }
+      },
+      "shared_test_ids_with_changed_remapped_label": 0,
+      "earlier_test_ids_with_review_updates_in_current_eligible_set": 2,
+      "earlier_test_ids_with_review_updates_in_current_test_set": 0
+    }
+  ],
+  "evaluation_independent": false,
+  "recommendation_reason": "The 73 validation images cover only two geographic groups, with each class represented in one group. Earlier test results informed Philippine label reviews, so the saved test is a retrospective comparison.",
+  "audit_limits": [
+    "Footprint check uses geodesic center distance with a conservative 915 m buffer for nominal 640 m square patches, based on known source size.",
+    "Validation labels were used in the historical model selection. Some classes come from very few geographic groups.",
+    "Earlier experiment test disagreements informed review revisions. The current held-out test can provide retrospective evaluation but cannot independently justify enabling calibration.",
+    "Similarity beyond exact RGB pixel hashes is unaudited."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "dataset_rows": 5037,
+  "dataset_version": "dataset-4fb211375c2e4206ab81bea5dbbf4e17",
+  "source_manifest_sha256": "f14c7e1dd35194c397a56b4018906c951d0fa0b5045af288a11a3fd6b09b7baa",
+  "original_checkpoint_sha256": "896ec15c81bfc79762dfe00bb587f4ddd3d0a39a5326042c6733ab6b5434047a",
+  "eligible": 5037,
+  "excluded": 0,
+  "splits": {
+    "train": 3526,
+    "validation": 755,
+    "test": 756
+  },
+  "groups_per_split": {
+    "train": 8,
+    "validation": 6,
+    "test": 8
+  },
+  "target_ratios": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "geo_groups": 22,
+  "selected": "grouped_partial",
+  "manifest_sha256": "453f2b1369e715b33598725520c4ae44fd4910da38ad08e73ec190a7c32ea097",
+  "final_test_completed": true,
+  "smoke_test": false
+}

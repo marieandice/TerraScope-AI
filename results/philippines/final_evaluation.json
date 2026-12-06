@@ -1,0 +1,33 @@
+{
+  "selected_model": "grouped_partial",
+  "n_test": 756,
+  "n_geographic_groups": 8,
+  "accuracy": 0.9867724867724867,
+  "balanced_accuracy": 0.9622471932220891,
+  "macro_precision": 0.9720460614152203,
+  "macro_recall": 0.9622471932220891,
+  "macro_f1": 0.9668420819051924,
+  "weighted_f1": 0.9867706217713558,
+  "accuracy_cluster_bootstrap_95pct": [
+    0.9734473884614374,
+    0.9934020187733059
+  ],
+  "baseline_8class": {
+    "accuracy": 0.8544973544973545,
+    "balanced_accuracy": 0.8707926853612733,
+    "macro_precision": 0.8687642291065427,
+    "macro_recall": 0.8707926853612733,
+    "macro_f1": 0.834807148538808,
+    "weighted_f1": 0.8741368925236083
+  },
+  "baseline_10class": {
+    "accuracy": 0.7976190476190477,
+    "balanced_accuracy": 0.6687736391594639,
+    "macro_precision": 0.7152411952923462,
+    "macro_recall": 0.6687736391594639,
+    "macro_f1": 0.6706648147270087,
+    "weighted_f1": 0.8264421559030741
+  },
+  "accuracy_delta_percentage_points": 13.22751322751322,
+  "warning": "The historical V3 validation score used a different split. Historical image and geographic overlap is unaudited."
+}

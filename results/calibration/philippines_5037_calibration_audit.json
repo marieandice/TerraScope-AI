@@ -1,0 +1,85 @@
+{
+  "model_id": "philippines_convnext_tiny",
+  "checkpoint_sha256": "f25d53c57e613d6ff454bf358ce70c1c73b586c0966ef29bcf9247e49ffd87cb",
+  "run_archive": "TerraScope_5037_8Class_Fresh_70_15_15_20261202_153948_376064_Results.zip",
+  "image_archive": "dataset-4fb211375c2e4206ab81bea5dbbf4e17.zip",
+  "source_manifest_sha256": "f14c7e1dd35194c397a56b4018906c951d0fa0b5045af288a11a3fd6b09b7baa",
+  "frozen_manifest_sha256": "453f2b1369e715b33598725520c4ae44fd4910da38ad08e73ec190a7c32ea097",
+  "evaluation_independent": true,
+  "evaluation_basis": "Temperature fitted on the frozen validation split. The original geographically held-out test split is used only to measure agreement of confidence with outcomes.",
+  "validation_count": 755,
+  "evaluation_count": 756,
+  "groups_per_split": {
+    "train": 8,
+    "validation": 6,
+    "test": 8
+  },
+  "geographic_audit": [
+    {
+      "check": "geo_group",
+      "cross_split_conflicts": "0"
+    },
+    {
+      "check": "seed_area",
+      "cross_split_conflicts": "0"
+    },
+    {
+      "check": "site",
+      "cross_split_conflicts": "0"
+    },
+    {
+      "check": "geographic_group",
+      "cross_split_conflicts": "0"
+    },
+    {
+      "check": "product_id",
+      "cross_split_conflicts": "0"
+    },
+    {
+      "check": "source_product_id",
+      "cross_split_conflicts": "0"
+    },
+    {
+      "check": "source_filename",
+      "cross_split_conflicts": "0"
+    },
+    {
+      "check": "mgrs_tile",
+      "cross_split_conflicts": "0"
+    },
+    {
+      "check": "sentinel_item",
+      "cross_split_conflicts": "0"
+    },
+    {
+      "check": "assistant_scene_family",
+      "cross_split_conflicts": "0"
+    },
+    {
+      "check": "pixel_sha256",
+      "cross_split_conflicts": "0"
+    },
+    {
+      "check": "nearby_pairs",
+      "cross_split_conflicts": "0"
+    }
+  ],
+  "cross_split_center_distances_m": [
+    {
+      "split_a": "train",
+      "split_b": "validation",
+      "minimum_center_distance_m": "39924.69733304097"
+    },
+    {
+      "split_a": "train",
+      "split_b": "test",
+      "minimum_center_distance_m": "8874.11813154323"
+    },
+    {
+      "split_a": "validation",
+      "split_b": "test",
+      "minimum_center_distance_m": "19938.36769383171"
+    }
+  ],
+  "test_predictions_matching_kaggle": 756
+}

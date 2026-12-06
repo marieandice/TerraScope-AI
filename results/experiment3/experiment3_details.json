@@ -1,0 +1,123 @@
+{
+  "project": "TerraScope AI \u2014 EuroSAT RGB",
+  "models_trained_here": {
+    "EfficientNet-B2": "efficientnet_b2.ra_in1k",
+    "EfficientNet-B3": "efficientnet_b3.ra2_in1k",
+    "ConvNeXt-Tiny": "convnext_tiny.fb_in22k_ft_in1k"
+  },
+  "pretrained_weights": "Real ImageNet-family pretrained timm checkpoints",
+  "dataset_original_images": 27000,
+  "classes": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "split_counts": {
+    "train": 18900,
+    "validation": 4050,
+    "test": 4050
+  },
+  "split_source": "/kaggle/input/datasets/faceagarioandmore/terrascope-ai-4-models/TerraScope_AI_Outputs/split_manifest.csv",
+  "split_sha256": "245acbfc700dac9c6301a85b8802bedc3592ff80120feef253f9d3ec645afd3c",
+  "seed": 42,
+  "training_config": {
+    "head_epochs": 2,
+    "fine_tune_epochs": 5,
+    "label_smoothing": 0.05,
+    "head_lr": 0.0008,
+    "backbone_lr": 2e-05,
+    "finetune_head_lr": 0.0001,
+    "amp": true,
+    "early_stop_patience": 3
+  },
+  "validation_tta_decisions": {
+    "EfficientNet-B2": true,
+    "EfficientNet-B3": true,
+    "ConvNeXt-Tiny": false,
+    "ResNet-50 (previous)": true
+  },
+  "ensemble_selection_based_only_on_validation": {
+    "Strategy": "Equal vote (best two on validation)",
+    "Validation accuracy": 0.9881481481481481,
+    "Validation macro F1": 0.9876318896922612,
+    "Weights": {
+      "ConvNeXt-Tiny": 0.5,
+      "EfficientNet-B3": 0.5
+    }
+  },
+  "test_results": [
+    {
+      "Accuracy": 0.991358024691358,
+      "Macro Precision": 0.9910044992255284,
+      "Macro Recall": 0.9911777777777777,
+      "Macro F1": 0.9910786742764375,
+      "Model": "Validation-selected ensemble",
+      "Number of test images": 4050,
+      "Image size": "mixed",
+      "Used flip-TTA": "varies",
+      "Best validation accuracy": 0.9881481481481481,
+      "Training time (seconds)": null
+    },
+    {
+      "Accuracy": 0.9901234567901235,
+      "Macro Precision": 0.989967341562213,
+      "Macro Recall": 0.9895555555555555,
+      "Macro F1": 0.9897473153509466,
+      "Model": "ConvNeXt-Tiny",
+      "Number of test images": 4050,
+      "Image size": 224,
+      "Used flip-TTA": false,
+      "Best validation accuracy": 0.9869135802469136,
+      "Training time (seconds)": 1012.559649881
+    },
+    {
+      "Accuracy": 0.9883950617283951,
+      "Macro Precision": 0.9881453240756741,
+      "Macro Recall": 0.9879111111111113,
+      "Macro F1": 0.9880240670990854,
+      "Model": "EfficientNet-B2",
+      "Number of test images": 4050,
+      "Image size": 256,
+      "Used flip-TTA": true,
+      "Best validation accuracy": 0.9834567901234568,
+      "Training time (seconds)": 1260.5079629230002
+    },
+    {
+      "Accuracy": 0.9859259259259259,
+      "Macro Precision": 0.9853185061988192,
+      "Macro Recall": 0.9856666666666666,
+      "Macro F1": 0.98546632396091,
+      "Model": "EfficientNet-B3",
+      "Number of test images": 4050,
+      "Image size": 288,
+      "Used flip-TTA": true,
+      "Best validation accuracy": 0.9849382716049383,
+      "Training time (seconds)": 1471.3142599219996
+    },
+    {
+      "Accuracy": 0.9762962962962963,
+      "Macro Precision": 0.9754049852641871,
+      "Macro Recall": 0.9761111111111112,
+      "Macro F1": 0.9754698853739747,
+      "Model": "ResNet-50 (previous)",
+      "Number of test images": 4050,
+      "Image size": 160,
+      "Used flip-TTA": true,
+      "Best validation accuracy": 0.9661728395061728,
+      "Training time (seconds)": null
+    }
+  ],
+  "limitations": [
+    "No guarantee of beating 97.16%; scores are measured, not promised.",
+    "EuroSAT random splits may contain geographically similar samples.",
+    "Pretrained ImageNet input settings used except resizing full square image instead of center crop.",
+    "Repeated experiments against the same test set may cause indirect test-set overfitting."
+  ]
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1714">
+  <script src="theme.js?v=researcher1"></script>
+  <meta name="description" content="TerraScope AI classifies land cover from Philippine Sentinel-2 satellite patches.">
+  <meta name="terrascope-studio-script" content="studio.js?v=permissions3">
+  <title>TerraScope AI</title>
+  <link rel="icon" type="image/png" href="assets/terrascope-logo.png">
+  <link rel="stylesheet" href="styles.css?v=history4">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="places.css?v=figma4">
+  <link rel="stylesheet" href="dashboard.css?v=distribution4">
+  <link rel="stylesheet" href="dataset.css?v=split1">
+  <link rel="stylesheet" href="philippines-map.css?v=calibration1">
+  <link rel="stylesheet" href="analysis.css?v=32">
+  <link rel="stylesheet" href="studio.css?v=37">
+  <link rel="stylesheet" href="staff.css?v=25">
+  <link rel="stylesheet" href="about.css?v=2">
+  <link rel="stylesheet" href="contributions.css?v=3">
+  <link rel="stylesheet" href="themes.css?v=3">
+  <link rel="stylesheet" href="dialogs.css?v=1">
+  <link rel="stylesheet" href="workspace.css?v=1">
+  <script src="vendor/leaflet/leaflet.js" defer></script>
+  <script src="assets/world-countries.js" defer></script>
+  <script src="evaluation-results.js" defer></script>
+  <script src="places.js?v=studio2" defer></script>
+  <script src="esri-config.js?v=esri2" defer></script>
+  <script src="confidence.js?v=calibration3" defer></script>
+  <script src="philippines-map.js?v=9" defer></script>
+  <script src="dashboard.js?v=release-audit1" defer></script>
+  <script src="gradcam.js?v=verified1" defer></script>
+  <script src="analysis-report.js?v=provenance1" defer></script>
+  <script src="dialogs.js?v=1" defer></script>
+  <script src="analysis.js?v=39" defer></script>
+  <script src="staff.js?v=20" defer></script>
+  <script src="profile-photo.js?v=3" defer></script>
+  <script src="contributions.js?v=7" defer></script>
+  <script src="reviewer.js?v=10" defer></script>
+  <script src="research-dataset.js?v=1" defer></script>
+  <script src="history-storage.js?v=3" defer></script>
+  <script src="workspace.js?v=provenance1" defer></script>
+  <script src="about.js?v=8" defer></script>
+  <script src="app.js?v=provenance1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <button class="mobile-scrim" type="button" aria-label="Dismiss navigation" tabindex="-1" hidden></button>
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <a href="#dashboard" class="brand" aria-label="TerraScope AI dashboard">
+      <span class="brand-symbol" id="brand-icon" aria-hidden="true"></span>
+      <span class="brand-label">TerraScope <b>AI</b><small>Earth Observation</small></span>
+    </a>
+    <button class="sidebar-close icon-button" type="button" aria-label="Close navigation" id="sidebar-close"></button>
+    <p class="sidebar-group" aria-hidden="true">Workspace</p>
+    <nav id="navigation" class="navigation" aria-label="Workspace"></nav>
+    <p class="sidebar-group" aria-hidden="true">Project</p>
+    <nav aria-label="Project" id="project-nav" class="navigation"></nav>
+  </aside>
+  <div class="sidebar-tooltip" aria-hidden="true" hidden></div>
+
+  <div class="app-body">
+    <header class="topbar">
+      <button class="menu-toggle icon-button" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false" id="menu-toggle"></button>
+      <div class="workspace-location" aria-label="Current page"><span id="workspace-group">Workspace</span><span id="workspace-chevron" aria-hidden="true"></span><strong id="workspace-page">Overview</strong></div>
+      <div class="search" id="search-container">
+        <label class="search-label" for="search-input"><span id="search-icon"></span><span class="sr-only">Search pages, classes, and analyses</span></label>
+        <input id="search-input" type="search" placeholder="Search workspace…" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+        <kbd class="search-key" aria-hidden="true">Ctrl K</kbd>
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" type="button" id="theme-toggle" aria-label="Switch to Light Mode"></button>
+        <div id="staff-nav"></div>
+        <div id="model-status" class="model-status" role="status"><span class="status-dot"></span><span>Connecting</span></div>
+        <a class="icon-button topbar-new" href="#analysis/new" aria-label="New satellite analysis" title="New satellite analysis" id="analysis-shortcut"></a>
+      </div>
+    </header>
+    <main id="main" class="page-content" tabindex="-1" aria-busy="true"></main>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

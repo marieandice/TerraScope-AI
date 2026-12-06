@@ -1,0 +1,54 @@
+{
+  "model_name": "convnext_tiny.fb_in22k_ft_in1k",
+  "mode": "grouped",
+  "class_names": [
+    "Cropland",
+    "Forest",
+    "Grassland",
+    "Highway",
+    "Industrial",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "original_classes": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "remap": {
+    "AnnualCrop": "Cropland",
+    "Forest": "Forest",
+    "HerbaceousVegetation": "Grassland",
+    "Highway": "Highway",
+    "Industrial": "Industrial",
+    "Pasture": "Grassland",
+    "PermanentCrop": "Cropland",
+    "Residential": "Residential",
+    "River": "River",
+    "SeaLake": "SeaLake"
+  },
+  "image_size": 224,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "interpolation": "bicubic",
+  "tta": false,
+  "checkpoint": "terrascope_v3_selected.pth",
+  "original_checkpoint_sha256": "896ec15c81bfc79762dfe00bb587f4ddd3d0a39a5326042c6733ab6b5434047a",
+  "smoke_test": false
+}

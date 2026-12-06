@@ -1,0 +1,43 @@
+.staff-profile { max-width:none; container-type:inline-size; }
+.staff-profile-layout { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:14px; align-items:start; }
+.staff-profile-account,.staff-contributions { display:grid; gap:12px; min-width:0; }
+.staff-contributions .section-title { font-size:.98rem; }
+.contribution-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin:0; }
+.contribution-stats > div {
+  min-width:0; display:grid; grid-template-columns:auto minmax(0,1fr); gap:3px 6px; align-content:start;
+  padding:8px; border:1px solid var(--line); border-radius:7px; background:var(--theme-well, #132c23);
+}
+.contribution-stats .icon { grid-row:1 / span 2; width:15px; height:15px; color:var(--accent); }
+.contribution-stats dt { font-size:.74rem; overflow-wrap:anywhere; color:var(--muted); }
+.contribution-stats dd { margin:0; font-size:clamp(.86rem,1.2vw,1.19rem); color:var(--ink); font-weight:700; }
+.contribution-stats small { grid-column:2; color:var(--muted); font-size:.66rem; }
+.contribution-note { margin:7px 0 0; font-size:.72rem; }
+.contribution-heading,.contribution-filters { display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:6px; }
+.contribution-heading { border-bottom:1px solid var(--line); margin-bottom:3px; }
+.contribution-heading :is(.section-title,.source-link) { margin:0 0 7px; }
+.staff-profile .contribution-heading .section-title { padding-bottom:0; border:0; }
+.contribution-filters { justify-content:start; margin:7px 0 10px; }
+.contribution-filters > div { display:grid; gap:3px; }
+.contribution-filters label { color:var(--muted); font-size:.72rem; }
+.contribution-filters select { min-height:31px; border:1px solid var(--line); border-radius:6px; padding:3px 5px; background:var(--input-background); color:var(--ink); }
+.contribution-bars { display:grid; grid-template-columns:repeat(var(--contribution-columns),minmax(0,1fr)); gap:2px; height:94px; border-bottom:1px solid var(--line); align-items:stretch; }
+.contribution-bars button { border:0; display:flex; padding:0 1px; align-items:end; min-width:0; background:none; cursor:pointer; }
+.contribution-bars button:hover,.contribution-bars button:focus-visible { background:var(--accent-soft); }
+.contribution-bars span { width:100%; max-width:46px; min-height:2px; height:var(--contribution-size); margin-inline:auto; border-radius:3px 3px 0 0; background:var(--accent); }
+.contribution-bars button[aria-label$=", 0"] span { background:var(--line); }
+.contribution-axis { display:flex; justify-content:space-between; gap:8px; font-size:.69rem; color:var(--muted); margin-top:4px; }
+.contribution-axis span:only-child { margin-inline:auto; }
+.contribution-chart-detail { margin:5px 0 0; font-size:.72rem; }
+.contribution-chart-empty { min-height:105px; display:grid; place-items:center; text-align:center; margin:0; }
+.contribution-events { display:grid; margin:0; padding:0; list-style:none; }
+.contribution-events li { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:start; gap:7px; padding:7px 0; border-bottom:1px solid var(--subtle-line); }
+.contribution-events li:last-child { border-bottom:0; padding-bottom:0; }
+.contribution-events li > div { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 5px; min-width:0; }
+.contribution-events strong { color:var(--ink); font-size:.77rem; }
+.contribution-symbol { display:grid; place-items:center; width:24px; height:24px; background:var(--accent-soft); color:var(--accent); border-radius:6px; }
+.contribution-symbol .icon { width:13px; height:13px; }
+.contribution-events time { width:100%; }
+.contribution-events :is(small,time) { color:var(--muted); font-size:.7rem; }
+.contribution-success { align-self:center; border-radius:20px; padding:2px 5px; font-size:.64rem; color:var(--accent-dark); background:var(--accent-soft); }
+@container (max-width:800px) { .staff-profile-layout { grid-template-columns:1fr; } }
+@media (max-width:460px) { .staff-contributions .content-card { padding:10px; } }

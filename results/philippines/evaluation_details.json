@@ -1,0 +1,156 @@
+{
+  "release_id": "philippines-5037-20261202",
+  "checkpoint_sha256": "f25d53c57e613d6ff454bf358ce70c1c73b586c0966ef29bcf9247e49ffd87cb",
+  "split_sha256": "453f2b1369e715b33598725520c4ae44fd4910da38ad08e73ec190a7c32ea097",
+  "test_images": 756,
+  "class_names": [
+    "Cropland",
+    "Forest",
+    "Grassland",
+    "Highway",
+    "Industrial",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "confusion_matrix": [
+    [
+      151,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      248,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      31,
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      12,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      61,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      121,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      106
+    ]
+  ],
+  "per_class": [
+    {
+      "class_name": "Cropland",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 151
+    },
+    {
+      "class_name": "Forest",
+      "precision": 1.0,
+      "recall": 0.9959839357429718,
+      "f1": 0.9979879275653923,
+      "support": 249
+    },
+    {
+      "class_name": "Grassland",
+      "precision": 1.0,
+      "recall": 0.9393939393939394,
+      "f1": 0.96875,
+      "support": 33
+    },
+    {
+      "class_name": "Highway",
+      "precision": 0.8571428571428571,
+      "recall": 0.8571428571428571,
+      "f1": 0.8571428571428571,
+      "support": 14
+    },
+    {
+      "class_name": "Industrial",
+      "precision": 1.0,
+      "recall": 0.9411764705882353,
+      "f1": 0.9696969696969697,
+      "support": 17
+    },
+    {
+      "class_name": "Residential",
+      "precision": 0.9682539682539683,
+      "recall": 1.0,
+      "f1": 0.9838709677419355,
+      "support": 61
+    },
+    {
+      "class_name": "River",
+      "precision": 0.9603174603174603,
+      "recall": 0.9918032786885246,
+      "f1": 0.9758064516129032,
+      "support": 122
+    },
+    {
+      "class_name": "SeaLake",
+      "precision": 0.9906542056074766,
+      "recall": 0.9724770642201835,
+      "f1": 0.9814814814814815,
+      "support": 109
+    }
+  ]
+}

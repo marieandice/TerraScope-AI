@@ -1,0 +1,12 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal">
+  <Bundle Name="TerraScope AI Preview" Manufacturer="TerraScope AI Project" Version="0.1.0.0"
+          UpgradeCode="{CC3B056A-7C81-492A-BA0D-1325980C631F}" IconSourceFile="$(var.AppIcon)">
+    <BootstrapperApplication>
+      <bal:WixStandardBootstrapperApplication Theme="hyperlinkLicense" LicenseUrl=""
+          LogoFile="$(var.BundleLogo)" SuppressOptionsUI="yes" ShowVersion="yes" />
+    </BootstrapperApplication>
+    <Chain>
+      <MsiPackage SourceFile="$(var.PreviewMsi)" Visible="no" />
+    </Chain>
+  </Bundle>
+</Wix>

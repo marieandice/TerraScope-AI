@@ -1,0 +1,9 @@
+{
+  "id": "philippines-5037-20261202",
+  "checkpoint_sha256": "f25d53c57e613d6ff454bf358ce70c1c73b586c0966ef29bcf9247e49ffd87cb",
+  "baseline_checkpoint_sha256": "896ec15c81bfc79762dfe00bb587f4ddd3d0a39a5326042c6733ab6b5434047a",
+  "final_evaluation_sha256": "266d208d05c06db7299d248f6526214f45b8d263c8ec322b44cbdb17e5fe6646",
+  "run_summary_sha256": "a6cb247888c124e6d4279101c17358b4f3a8b0ffbe35755c77b5536ef9cc5afd",
+  "evaluation_details_sha256": "5a6115ba10d6c1c098d67cfeaed381f62ec0e280f85e8611cdb6d78b3fad67e2",
+  "frozen_review_index_sha256": "27d9914b66dbc86f3d3ecfa049261cb64ea780f2bf44d3fcdee49a44666ae43d"
+}

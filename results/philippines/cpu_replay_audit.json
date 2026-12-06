@@ -1,0 +1,16 @@
+{
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu",
+  "cuda_runtime": null,
+  "batch_size": 16,
+  "test_patches": 756,
+  "matched_labels": 756,
+  "probability_values": 6048,
+  "absolute_delta_p95": 1.0742737579505495e-06,
+  "absolute_delta_max": 0.002465124548034714,
+  "absolute_tolerance": 0.0001,
+  "values_outside_tolerance": 23,
+  "release_id": "philippines-5037-20261202",
+  "checkpoint_sha256": "f25d53c57e613d6ff454bf358ce70c1c73b586c0966ef29bcf9247e49ffd87cb",
+  "split_sha256": "453f2b1369e715b33598725520c4ae44fd4910da38ad08e73ec190a7c32ea097"
+}

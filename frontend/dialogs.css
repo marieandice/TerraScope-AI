@@ -1,0 +1,63 @@
+dialog:is(.terra-confirm,.staff-user-dialog,.staff-photo-dialog,.studio-reference-dialog) {
+  position: fixed;
+  inset: 0;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  overflow: auto;
+}
+.terra-confirm {
+  --confirm-well: var(--accent-soft);
+  --confirm-icon: var(--accent);
+  width: min(440px, calc(100% - 24px));
+  padding: clamp(16px, 3vw, 23px);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 58px #0005;
+}
+.terra-confirm::backdrop { background: #061510a8; }
+body:has(dialog[open]:not(.terra-confirm)) .terra-confirm::backdrop { background: #06151080; }
+.terra-confirm-heading { display: flex; gap: 12px; align-items: flex-start; }
+.terra-confirm-heading > div { min-width: 0; overflow-wrap: anywhere; }
+.terra-confirm-heading h2 { margin: 0; color: var(--ink); font-size: 1.15rem; line-height: 1.35; }
+.terra-confirm-heading p { margin: 6px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.terra-confirm-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  color: var(--confirm-icon);
+  background: var(--confirm-well);
+}
+.terra-confirm-icon .icon { width: 19px; height: 19px; }
+.terra-confirm-items {
+  max-height: min(9rem, 28dvh);
+  margin: 13px 0 0;
+  padding: 8px 12px 8px 30px;
+  color: var(--muted);
+  background: var(--input-background);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.terra-confirm-items li + li { margin-top: 4px; }
+.terra-confirm-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.terra-confirm-actions .button { min-width: 78px; }
+.terra-confirm--danger {
+  --confirm-well: var(--theme-bad-surface, #512d2b);
+  --confirm-icon: var(--theme-bad, #ffc4bb);
+  --theme-primary: #a4433b;
+  --theme-primary-hover: #8e3730;
+}
+.terra-confirm--danger .terra-confirm-action {
+  color: #fff;
+  background: #a4433b;
+  border-color: #af4d44;
+}
+.terra-confirm--danger .terra-confirm-action:hover:not(:disabled) { background: var(--theme-primary-hover); border-color: var(--theme-primary-hover); }
+@media (max-width: 380px) {
+  .terra-confirm-actions .button { flex: 1 1 120px; }
+}

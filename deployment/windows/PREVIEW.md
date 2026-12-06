@@ -1,0 +1,7 @@
+# TerraScope AI private Windows preview
+
+This internal evaluation build uses a self-contained .NET WebView2 launcher and a private loopback engine. Start `TerraScopeAI.exe`. The normal workspace stores its accounts and dataset under `%LOCALAPPDATA%\TerraScope AI Preview`. The engine chooses another loopback port if 8171 is busy. Close the window to stop the engine it started. The existing browser installation on port 8000 has separate data.
+
+The preview starts with an empty workspace. To create its own administrator, close the app, open PowerShell in the preview folder and run `Start-Process .\TerraScopeAI.exe -ArgumentList '--create-admin' -Wait`. Enter the requested details in the setup window. For an approved imagery account, set `TERRASCOPE_EE_PROJECT` in the environment before starting the preview and keep its credentials outside this folder. The blank Esri configuration can be customized from Settings.
+
+WebView2 Evergreen must be installed on the computer. If unavailable, install it through the approved Windows administrator. The installer is unsigned and intended for internal review on Windows x64. Keep the bundled checkpoint and artwork private until distribution is authorized. The Windows uninstaller removes the application and shortcuts. The private working data remains outside the installed folder so it can be backed up, recovered or managed separately. [Microsoft WebView2 Runtime distribution](https://learn.microsoft.com/microsoft-edge/webview2/concepts/distribution)

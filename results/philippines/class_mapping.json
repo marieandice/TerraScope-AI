@@ -1,0 +1,36 @@
+{
+  "classes": [
+    "Cropland",
+    "Forest",
+    "Grassland",
+    "Highway",
+    "Industrial",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "original_classes": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "remap": {
+    "AnnualCrop": "Cropland",
+    "Forest": "Forest",
+    "HerbaceousVegetation": "Grassland",
+    "Highway": "Highway",
+    "Industrial": "Industrial",
+    "Pasture": "Grassland",
+    "PermanentCrop": "Cropland",
+    "Residential": "Residential",
+    "River": "River",
+    "SeaLake": "SeaLake"
+  }
+}

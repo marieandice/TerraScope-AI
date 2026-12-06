@@ -1,0 +1,58 @@
+{
+  "Cropland": {
+    "patch_id": "PH60_01119825ad252479_4f9a70_r3c1",
+    "reviewed_label": "AnnualCrop",
+    "source_file": "images/PermanentCrop/PH60_01119825ad252479_4f9a70_r3c1.png",
+    "split": "train",
+    "sha256": "a3cf59893c3a10af3a8102dd8272698777ea9b9a296c1863c1a7a1bfbd62c3d3"
+  },
+  "Forest": {
+    "patch_id": "PH60_6c7360b44a286906_a6676d_r1c1",
+    "reviewed_label": "Forest",
+    "source_file": "images/Forest/PH60_6c7360b44a286906_a6676d_r1c1.png",
+    "split": "train",
+    "sha256": "e279e0b4d3ca49d354f8a154bf584a516f2801d78f2ac9f34f910ea41d07e0c3"
+  },
+  "Grassland": {
+    "patch_id": "PH60_02ad9b94b3140a89_3c3895_r0c3",
+    "reviewed_label": "HerbaceousVegetation",
+    "source_file": "images/HerbaceousVegetation/PH60_02ad9b94b3140a89_3c3895_r0c3.png",
+    "split": "train",
+    "sha256": "82f1cbb1d0c854678f2d6f681560717ba61d1cc451474cedd29fa12732416ec3"
+  },
+  "Highway": {
+    "patch_id": "PH60_694e99bd9ef3bace_589137_r3c1",
+    "reviewed_label": "Highway",
+    "source_file": "images/Highway/PH60_694e99bd9ef3bace_589137_r3c1.png",
+    "split": "train",
+    "sha256": "dadd11e2f7027f7115a00db658d44701eb269cf160bc136e77a017ac6ff9bdc2"
+  },
+  "Industrial": {
+    "patch_id": "PH60_1446bfd240d449cf_589137_r5c2",
+    "reviewed_label": "Industrial",
+    "source_file": "images/Industrial/PH60_1446bfd240d449cf_589137_r5c2.png",
+    "split": "train",
+    "sha256": "d81a48522090ad3ac883ae50a9865cb574cde509111659941ffa2debcbf0624d"
+  },
+  "Residential": {
+    "patch_id": "PH60_586d23e6dc60f09c_9d3f1a_r4c0",
+    "reviewed_label": "Residential",
+    "source_file": "images/Residential/PH60_586d23e6dc60f09c_9d3f1a_r4c0.png",
+    "split": "train",
+    "sha256": "881a5d68d0cb4c4295c9f59de632c2daf4514882c50ef435a2784035fb7798f5"
+  },
+  "River": {
+    "patch_id": "PH60_07ee738b03a34ccf_a33d9e_r0c5",
+    "reviewed_label": "River",
+    "source_file": "images/River/PH60_07ee738b03a34ccf_a33d9e_r0c5.png",
+    "split": "train",
+    "sha256": "dfa9f376ef09b0ab097ff83c39c75e6bc7f38eea69746c60bbc42543de43ea44"
+  },
+  "SeaLake": {
+    "patch_id": "PH60_1626cef5b74342d0_441f24_r4c3",
+    "reviewed_label": "SeaLake",
+    "source_file": "images/SeaLake/PH60_1626cef5b74342d0_441f24_r4c3.png",
+    "split": "train",
+    "sha256": "031620deda5c057be08d3a355e7f04f2a1040ed791a98cb32f21a8941739e83c"
+  }
+}
