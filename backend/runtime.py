@@ -298,7 +298,9 @@ def readiness(request: Request):
     ready = ready and dataset_ready and scheduler_ready
     return JSONResponse({"status": "ready" if ready else "degraded", "inference_ready": bool(state.default_model),
                          "dataset_storage_ready": dataset_ready, "earth_engine_configured": bool(os.getenv("TERRASCOPE_EE_PROJECT")),
-                         "scheduler_ready": scheduler_ready}, status_code=200 if ready else 503)
+                         "scheduler_ready": scheduler_ready,
+                         "database_engine": "MySQL" if getattr(getattr(state, "staff_store", None), "mysql", None) else "SQLite"},
+                        status_code=200 if ready else 503)
 
 
 @router.get("/system", dependencies=[Depends(administrator)])

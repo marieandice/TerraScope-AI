@@ -17,6 +17,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.routing import APIRoute
 
 from .config import FRONTEND, data_home
+from .mysql_store import mysql_config, mysql_connection
 
 COOKIE = "terrascope_staff"
 HASHER = PasswordHasher()
@@ -133,6 +134,7 @@ def verify_password(password, password_hash):
 
 class StaffStore:
     def __init__(self, path=None):
+        self.mysql = mysql_config() if path is None else None
         self.path = Path(path or os.getenv("TERRASCOPE_AUTH_DB") or data_home() / "staff" / "auth.sqlite3").expanduser().resolve()
         if self.path.is_relative_to(FRONTEND.resolve()):
             raise ValueError("Place the staff database outside the public frontend directory.")
@@ -141,6 +143,10 @@ class StaffStore:
         self.remember_seconds = int(os.getenv("TERRASCOPE_REMEMBER_DAYS", "14")) * 86400
         if not 3600 <= self.session_seconds <= 86400 or not 86400 <= self.remember_seconds <= 30 * 86400:
             raise ValueError("Set session hours to 1–24 and remember days to 1–30.")
+        if self.mysql:
+            with self.connect() as db:
+                db.execute("SELECT id FROM write_lock WHERE id=1").fetchone()
+            return
         with self.connect() as db:
             db.execute("PRAGMA journal_mode=WAL")
             db.executescript(SCHEMA)
@@ -155,6 +161,10 @@ class StaffStore:
 
     @contextmanager
     def connect(self, write=False):
+        if self.mysql:
+            with mysql_connection(self.mysql, "staff", write=write) as db:
+                yield db
+            return
         db = sqlite3.connect(self.path, timeout=10)
         db.row_factory = sqlite3.Row
         try:

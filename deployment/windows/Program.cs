@@ -6,9 +6,22 @@ using Microsoft.Web.WebView2.WinForms;
 
 internal static class Program
 {
+    internal static bool UseMySqlWorkspace
+    {
+        get
+        {
+#if TERRASCOPE_MYSQL_LAUNCHER
+            return true;
+#else
+            return false;
+#endif
+        }
+    }
+
     internal static string InstallRoot => AppContext.BaseDirectory;
     internal static string DefaultDataHome => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TerraScope AI Preview");
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        UseMySqlWorkspace ? "TerraScope AI MySQL" : "TerraScope AI Preview");
 
     [STAThread]
     private static int Main(string[] args)
@@ -24,25 +37,34 @@ internal static class Program
         var dataHome = Path.GetFullPath(Value("--data-home") ?? DefaultDataHome);
         try
         {
+            if (UseMySqlWorkspace && args.Contains("--create-admin"))
+                throw new InvalidOperationException("Use TerraScope Administration to manage accounts in the shared MySQL workspace.");
+            var mysql = UseMySqlWorkspace ? LocalMySqlWorkspace.Resolve(Value("--workspace"), Value("--port")) : null;
             if (args.Contains("--create-admin"))
             {
-                using var console = Process.Start(EngineProcess.Settings(dataHome, "--create-admin"));
-                console?.WaitForExit();
-                return console?.ExitCode ?? 1;
+                using var setup = new FirstAdministratorDialog(dataHome);
+                return setup.ShowDialog() == DialogResult.OK ? 0 : 1;
             }
             if (args.Contains("--self-test"))
             {
                 if (testFile is null) throw new ArgumentException("Supply --test-result for a diagnostic run.");
-                TestEngine(dataHome, testFile).GetAwaiter().GetResult();
+                TestEngine(dataHome, testFile, mysql).GetAwaiter().GetResult();
                 return 0;
             }
-            using var instance = new Mutex(true, "Local\\TerraScopeAI.PrivateWindowsPreview", out var first);
+            var instanceName = UseMySqlWorkspace ? "Local\\TerraScopeAI.MySQL" : "Local\\TerraScopeAI.PrivateWindowsPreview";
+            using var instance = new Mutex(true, instanceName, out var first);
             if (!first && testFile is null)
             {
                 MessageBox.Show("TerraScope AI is already open.", "TerraScope AI");
                 return 1;
             }
-            using var window = new DesktopWindow(dataHome, testFile);
+            var signIn = false;
+            if (mysql is null && testFile is null && !File.Exists(Path.Combine(dataHome, "staff", "auth.sqlite3")))
+            {
+                using var setup = new FirstAdministratorDialog(dataHome);
+                signIn = setup.ShowDialog() == DialogResult.OK;
+            }
+            using var window = new DesktopWindow(dataHome, testFile, signIn, mysql);
             Application.Run(window);
             return window.ExitCode;
         }
@@ -54,13 +76,13 @@ internal static class Program
         }
     }
 
-    private static async Task TestEngine(string dataHome, string resultFile)
+    private static async Task TestEngine(string dataHome, string resultFile, LocalMySqlWorkspace? mysql)
     {
-        await using var engine = new EngineProcess(dataHome, "8171");
-        var address = await engine.Ready(CancellationToken.None);
-        using var client = new HttpClient { BaseAddress = address, Timeout = TimeSpan.FromSeconds(40) };
+        await using var engine = mysql is null ? new EngineProcess(dataHome, "8171") : null;
+        var address = mysql is null ? await engine!.Ready(CancellationToken.None) : await mysql.Ready(CancellationToken.None);
+        using var client = new HttpClient(new HttpClientHandler { UseProxy = false }) { BaseAddress = address, Timeout = TimeSpan.FromSeconds(45) };
         using var upload = new MultipartFormDataContent();
-        var sample = Path.Combine(InstallRoot, "app", "frontend", "assets", "philippine-patches", "Forest.png");
+        var sample = Path.Combine(mysql?.Project ?? Path.Combine(InstallRoot, "app"), "frontend", "assets", "philippine-patches", "Forest.png");
         upload.Add(new StreamContent(File.OpenRead(sample)), "file", "Forest.png");
         using var response = await client.PostAsync("api/predict/auto", upload);
         response.EnsureSuccessStatusCode();
@@ -69,6 +91,7 @@ internal static class Program
         if (label != "Forest") throw new InvalidOperationException("The packaged model did not match the reference patch.");
         File.WriteAllText(resultFile, JsonSerializer.Serialize(new {
             ready = true, port = address.Port, classification = label,
+            database = mysql is null ? "SQLite" : "MySQL",
             confidence = prediction.GetProperty("original_confidence").GetDouble(),
             checkpoint = prediction.GetProperty("checkpoint_sha256").GetString(),
         }));
@@ -163,6 +186,8 @@ internal sealed class DesktopWindow : Form
 {
     private readonly string dataHome;
     private readonly string? testFile;
+    private readonly bool signIn;
+    private readonly LocalMySqlWorkspace? mysql;
     private readonly CancellationTokenSource lifetime = new();
     private readonly WebView2 web = new() { Dock = DockStyle.Fill, Visible = false };
     private readonly Label status = new() { Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleCenter,
@@ -172,11 +197,13 @@ internal sealed class DesktopWindow : Form
     private bool stopped;
     internal int ExitCode { get; private set; }
 
-    internal DesktopWindow(string dataHome, string? testFile)
+    internal DesktopWindow(string dataHome, string? testFile, bool signIn, LocalMySqlWorkspace? mysql)
     {
         this.dataHome = dataHome;
         this.testFile = testFile;
-        Text = "TerraScope AI";
+        this.signIn = signIn;
+        this.mysql = mysql;
+        Text = mysql is null ? "TerraScope AI" : "TerraScope AI · MySQL";
         BackColor = Color.FromArgb(10, 23, 20);
         StartPosition = FormStartPosition.CenterScreen;
         ClientSize = new Size(1320, 820);
@@ -193,8 +220,8 @@ internal sealed class DesktopWindow : Form
     {
         try
         {
-            engine = new EngineProcess(dataHome, testFile is null ? "8171" : "0");
-            var address = await engine.Ready(lifetime.Token);
+            if (mysql is null) engine = new EngineProcess(dataHome, testFile is null ? "8171" : "0");
+            var address = mysql is null ? await engine!.Ready(lifetime.Token) : await mysql.Ready(lifetime.Token);
             var environment = await CoreWebView2Environment.CreateAsync(userDataFolder: Path.Combine(dataHome, "WebView2"));
             if (closing) return;
             await web.EnsureCoreWebView2Async(environment);
@@ -224,13 +251,13 @@ internal sealed class DesktopWindow : Form
                         if (!args.IsSuccess) throw new InvalidOperationException($"WebView2 navigation: {args.WebErrorStatus}");
                         var title = JsonSerializer.Deserialize<string>(await view.ExecuteScriptAsync("document.title"));
                         if (title is null || !title.Contains("TerraScope AI")) throw new InvalidOperationException("Unexpected WebView2 page title.");
-                        File.WriteAllText(testFile, JsonSerializer.Serialize(new { title, port = address.Port }));
+                        File.WriteAllText(testFile, JsonSerializer.Serialize(new { title, port = address.Port, database = mysql is null ? "SQLite" : "MySQL" }));
                     }
                     catch (Exception error) { ShowFailure(error); }
                     finally { Close(); }
                 };
             }
-            view.Navigate(address.AbsoluteUri);
+            view.Navigate(signIn ? new Uri(address, "#login").AbsoluteUri : address.AbsoluteUri);
         }
         catch (OperationCanceledException) when (closing) { }
         catch (Exception error)

@@ -19,6 +19,14 @@ The copy excludes account and annotation databases, cached or raw imagery archiv
 
 Tests ran on Windows with Python 3.13.7 and CPU using the existing tested application dependencies and separate test dependencies. The browser checks used Google Chrome.
 
+## MySQL and Windows launcher update
+
+The 7 December 2026 repository update adds the MySQL storage adapter and migration, a Windows launcher that opens the same MySQL workspace as the browser, and instructions for inspecting collection history in DBeaver.
+
+- **SQLite compatibility** — All 47 regression tests passed on the updated repository copy.
+- **MySQL workflows** — The application passed checks against separate MySQL rehearsal schemas for account permissions, profile photos, personal locations, collection progress, and research contribution approval.
+- **Windows launcher build** — The MySQL launcher compiled as a single x64 Windows EXE. Building or using it requires the local project and configured MySQL workspace as described in [Installation](INSTALLATION.md#mysql-backed-workspace).
+
 ## Missing inputs and remaining checks
 
 - **Live Earth Engine and Esri.** A new installation needs an authorized Earth Engine project and credentials for acquisition and an optional Esri key for its basemap. This copy was tested with controlled source and provider fixtures. Live credentials, provider quotas, and venue connectivity require a separate check.
@@ -26,6 +34,5 @@ Tests ran on Windows with Python 3.13.7 and CPU using the existing tested applic
 - **Installation on another machine.** The package was checked using the existing Windows Python environment. A fresh dependency install, different Windows installations, Linux, GPU execution, and hosted deployment remain unverified here.
 - **Windows installer and iPhone build.** Source is included for the deployment wrappers. Published installers, signing certificates, and a signed iPhone build are separate deliverables. Physical device installation and public hosting remain unverified in this pass.
 - **Repository license.** The source has no repository-wide license declaration. Existing third-party notices are retained. The authors can choose a license and confirm which weights, imagery and records may be distributed before public publication.
-- **GitHub publication.** This is a local repository with an initial commit on *main*. A remote repository and remote LFS transfer still need authorization and verification.
 
 For usage and dependencies, see [installation](INSTALLATION.md), [user guide](USER_GUIDE.md), and [technical documentation](TECHNICAL_DOCUMENTATION.md).

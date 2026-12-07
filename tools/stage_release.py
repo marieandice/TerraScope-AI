@@ -11,7 +11,7 @@ from backend.config import MODEL_SPECS, PHILIPPINE_MODEL_ID, ROOT
 
 
 BACKEND_FILES = """
-analysis_records analysis_report calibration config contributions gradcam inference main model_loader offline_review_api
+analysis_records analysis_report calibration config contributions gradcam inference main model_loader mysql_store offline_review_api
 offline_review offline_word research_notifications research_studio reviewer_api runtime sentinel staff_api staff_auth
 studio_api studio_collections studio_geo studio_jobs studio_queue studio_scope studio_split studio_store studio_transfer workspace
 """.split()
@@ -37,7 +37,10 @@ calibration/philippines_convnext_tiny.json calibration/philippines_convnext_tiny
 """.split()
 BASE_FILES = {
     "Start-TerraScope.bat", "README.md", "requirements.txt", "requirements-studio.txt", "requirements-earth-engine.txt",
-    "requirements-tested-win.txt", "tools/create_staff_admin.py", "tools/backup_studio.py", "tools/backup_instance.py", "deployment/Caddyfile",
+    "requirements-tested-win.txt", "requirements-mysql.txt", "tools/create_staff_admin.py", "tools/backup_studio.py",
+    "tools/backup_instance.py", "tools/migrate_mysql.py", "deployment/Caddyfile", "deployment/windows/Start-MySQL.ps1",
+    "deployment/windows/Backup-MySQL.ps1",
+    *(f"backend/mysql_schema/{name}.sql" for name in ("staff", "studio", "studio_triggers")),
     *(f"backend/{name}.py" for name in BACKEND_FILES),
     *(f"frontend/{name}" for name in FRONTEND_FILES),
     *(f"frontend/assets/classes/{name}.jpg" for name in CLASSES),

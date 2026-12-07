@@ -24,6 +24,18 @@ if errorlevel 1 (
   ".venv\Scripts\python.exe" -m pip install -r requirements.txt
   if errorlevel 1 goto setup_failed
 )
+if not defined TERRASCOPE_MYSQL_CONFIG if exist "%LOCALAPPDATA%\TerraScope MySQL\enabled" (
+  set "TERRASCOPE_MYSQL_CONFIG=%LOCALAPPDATA%\TerraScope MySQL\connection.json"
+)
+if defined TERRASCOPE_MYSQL_CONFIG (
+  ".venv\Scripts\python.exe" -c "import pymysql, sqlglot" >nul 2>nul
+  if errorlevel 1 (
+    ".venv\Scripts\python.exe" -m pip install -r requirements-mysql.txt
+    if errorlevel 1 goto setup_failed
+  )
+  powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "deployment\windows\Start-MySQL.ps1" -Config "%TERRASCOPE_MYSQL_CONFIG%"
+  if errorlevel 1 goto setup_failed
+)
 if defined TERRASCOPE_EE_PROJECT (
   ".venv\Scripts\python.exe" -c "import ee, truststore" >nul 2>nul
   if errorlevel 1 (

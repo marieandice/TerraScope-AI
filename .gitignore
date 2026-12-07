@@ -16,6 +16,12 @@
 **/.run/
 *credentials*.json
 *service-account*.json
+connection.json
+mysql-connection.json
+my.ini
+backup-*.cnf
+*backup*.sql
+*dump*.sql
 kaggle.json
 PRESENTATION_CREDENTIALS.txt
 application_default_credentials.json

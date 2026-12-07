@@ -550,7 +550,7 @@
   }
 
   function aboutPage() {
-    return window.renderTerraScopeAbout(state.philippineMetrics, state.models);
+    return window.renderTerraScopeAbout(state.philippineMetrics, state.models, state.health?.database_engine);
   }
 
   function settingsPage() {

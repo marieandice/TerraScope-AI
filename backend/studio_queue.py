@@ -155,6 +155,7 @@ def build_review_queue(db, filters, version, *, extra=(), extra_arguments=()):
     basic = filters.model_copy(update={"status":status})
     conditions,args = basic_filters(basic, filters.candidate, search=filters.search, disagreement=filters.disagreement)
     source = "single_review_patches AS p"
+    group = review_group_sql(db)
     word = bool(filters.word_batch)
     if word:
         source = """(SELECT p.*,w.event AS word_order FROM single_review_patches p JOIN word_review_events w
@@ -170,7 +171,7 @@ def build_review_queue(db, filters, version, *, extra=(), extra_arguments=()):
         coordinates = re.fullmatch(r"(?:grid\s*)?([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)", group_name, re.IGNORECASE)
         if coordinates:
             group_name = f"Grid {float(coordinates[1]):.1f}, {float(coordinates[2]):.1f}"
-        conditions.append(f"trim(({GROUP}))=? COLLATE NOCASE")
+        conditions.append(f"trim(({group}))=? COLLATE NOCASE")
         args.append(group_name)
     if filters.needs_review:
         conditions.append(FOLLOWUP)
@@ -202,9 +203,6 @@ def build_review_queue(db, filters, version, *, extra=(), extra_arguments=()):
                 args.append(value)
     conditions.extend(extra)
     args.extend(extra_arguments)
-    if conditions:
-        source += " WHERE " + " AND ".join(conditions)
-
     scores = "CASE WHEN ("+condition+") THEN " + AI_SCORE + " END"
     sort_args = []
     if filters.sort=="selected" and selected:
@@ -226,34 +224,40 @@ def build_review_queue(db, filters, version, *, extra=(), extra_arguments=()):
         # SQLite builds always support hex and integer arithmetic.
         sorts["random"] = "((length(patch_id)*2654435761 + (SELECT rowid FROM patches WHERE patch_id=p.patch_id)*? + ?) & 2147483647)"
         sort_args = [filters.seed*2+1103515245,filters.seed*1013904223]
-    candidate_verified = """(SELECT count(*) FROM single_label_annotations a WHERE a.review_status='Accepted'
-                             AND a.remapped_landcover_label=json_extract(p.ai,'$.label'))"""
     ordering = sorts.get(filters.sort,"created DESC")
+    geographic = review_group_sql(db, "p")
     if filters.queue_mode=="geography" or filters.sort=="diversity":
-        group = f"({GROUP})"
-        representation = f"""(WITH counts AS MATERIALIZED (SELECT ({GROUP}) AS geography,count(*) AS verified
-            FROM single_review_patches WHERE review_status='Accepted' GROUP BY 1)
-            SELECT verified FROM counts WHERE geography=({group_expression('p')}))"""
-        ordering = f"""({group} IS NULL),row_number() OVER (PARTITION BY {group} ORDER BY {ordering},patch_id),
-                       coalesce({representation},0),{group}"""
+        source += f""" LEFT JOIN (SELECT ({group}) AS verified_area,count(*) AS area_total
+            FROM single_review_patches WHERE review_status='Accepted' GROUP BY 1) AS area_counts
+            ON area_counts.verified_area=({geographic})"""
+        ordering = f"""(({group}) IS NULL),row_number() OVER (PARTITION BY ({group}) ORDER BY {ordering},patch_id),
+                       coalesce(area_counts.area_total,0),({group})"""
     elif filters.queue_mode=="balance" or filters.sort=="shortage":
         targets = review_targets(db)
         quotas = {name:targets.overrides.get(name,targets.default) for name in TRAINING_CLASSES}
-        # Use observed human labels and prefer groups with fewer verified examples of this class.
-        group_counts = f"""coalesce((WITH counts AS MATERIALIZED (
-            SELECT remapped_landcover_label AS label,({GROUP}) AS geography,count(*) AS verified
-            FROM single_review_patches WHERE review_status='Accepted' GROUP BY 1,2)
-            SELECT verified FROM counts WHERE label=json_extract(p.ai,'$.label')
-            AND geography=({group_expression('p')})),0)"""
-        gap = f"max(0,coalesce(json_extract(?,'$.'||{AI_CLASS}),0)-{candidate_verified})"
-        ordering = f"""{gap} DESC,({GROUP}) IS NULL,
-                       row_number() OVER (PARTITION BY {AI_CLASS},({GROUP}) ORDER BY {ordering},patch_id),
-                       {group_counts},({GROUP})"""
+        target_class = "json_extract(p.ai,'$.label')"
+        source += f""" LEFT JOIN (
+            SELECT remapped_landcover_label AS verified_class, count(*) AS class_total
+            FROM single_label_annotations WHERE review_status='Accepted' GROUP BY 1) AS class_counts
+            ON class_counts.verified_class={target_class}
+            LEFT JOIN (SELECT remapped_landcover_label AS area_class,({group}) AS class_area,count(*) AS area_class_total
+            FROM single_review_patches WHERE review_status='Accepted' GROUP BY 1,2) AS area_classes
+            ON area_classes.area_class={target_class} AND area_classes.class_area=({geographic})"""
+        gap = f"max(0,coalesce(json_extract(?,'$.'||{AI_CLASS}),0)-coalesce(class_counts.class_total,0))"
+        ordering = f"""{gap} DESC,({group}) IS NULL,
+                       row_number() OVER (PARTITION BY {AI_CLASS},({group}) ORDER BY {ordering},patch_id),
+                       coalesce(area_classes.area_class_total,0),({group})"""
         sort_args.insert(0,encode(quotas))
+    if conditions:
+        source += " WHERE " + " AND ".join(conditions)
     return ReviewQueue(source,args,ordering+",p.patch_id",sort_args,word)
 
 
-def group_expression(alias):
+def review_group_sql(db, alias=None):
+    if getattr(db, "is_mysql", False):
+        return f"{alias}.review_geography" if alias else "review_geography"
+    if not alias:
+        return GROUP
     return GROUP.replace("metadata",f"{alias}.metadata").replace("latitude",f"{alias}.latitude").replace("longitude",f"{alias}.longitude")
 
 
@@ -278,15 +282,16 @@ def review_statistics(db, store, version, refresh=False, *, owner=None):
         if cached and not refresh and now<cached[0]:
             return cached[1]
     current,args = current_prediction(version)
+    group = review_group_sql(db)
     scope, scope_args = patch_scope(owner,alias="single_review_patches")
     targets = review_targets(db)
     predicted = {row["label"]:dict(row) for row in db.execute(f"""SELECT {AI_CLASS} AS label,count(*) AS candidates,
         count(*) FILTER (WHERE review_status='Pending') AS pending,
         count(*) FILTER (WHERE review_status='Uncertain') AS uncertain,
-        count(*) FILTER (WHERE review_status='Rejected') AS rejected,count(DISTINCT ({GROUP})) AS groups
+        count(*) FILTER (WHERE review_status='Rejected') AS rejected,count(DISTINCT ({group})) AS groups
         FROM single_review_patches WHERE ({current}) AND {scope} GROUP BY 1""",(*args,*scope_args))}
     verified = {row["label"]:(row["verified"],row["verified_groups"]) for row in db.execute(f"""SELECT remapped_landcover_label AS label,
-        count(*) AS verified,count(DISTINCT ({GROUP})) AS verified_groups FROM single_review_patches
+        count(*) AS verified,count(DISTINCT ({group})) AS verified_groups FROM single_review_patches
         WHERE review_status='Accepted' AND {scope} GROUP BY 1""",scope_args)}
     classes = []
     for label in TRAINING_CLASSES:
@@ -298,8 +303,8 @@ def review_statistics(db, store, version, refresh=False, *, owner=None):
         count(*) FILTER (WHERE ai IS NOT NULL AND NOT coalesce(({current}),0))
         FROM single_review_patches WHERE {scope}""",(*args,*scope_args)).fetchone()
     result = {"classes":classes,"targets":targets.model_dump(),"missing":missing,"stale":stale,
-              "model_version":version,"groups":[row[0] for row in db.execute(f"""SELECT DISTINCT ({GROUP}) FROM single_review_patches
-                     WHERE ({GROUP}) IS NOT NULL AND {scope} ORDER BY 1""",scope_args)]}
+              "model_version":version,"groups":[row[0] for row in db.execute(f"""SELECT DISTINCT ({group}) FROM single_review_patches
+                     WHERE ({group}) IS NOT NULL AND {scope} ORDER BY 1""",scope_args)]}
     with _statistics_lock:
         if len(_statistics_cache)>=12:
             _statistics_cache.clear()

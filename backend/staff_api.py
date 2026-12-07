@@ -206,7 +206,8 @@ def save_profile_photo(
     image = prepare_profile_photo(photo, center_x, center_y, zoom)
     store, user = staff_store(request), session["user"]
     with store.connect(write=True) as db:
-        db.execute("PRAGMA secure_delete=ON")
+        if not store.mysql:
+            db.execute("PRAGMA secure_delete=ON")
         db.execute("""INSERT INTO staff_profile_photos(user_id,image,version) VALUES(?,?,?)
             ON CONFLICT(user_id) DO UPDATE SET image=excluded.image,version=excluded.version""",
                    (user["id"], image, secrets.token_hex(16)))
@@ -218,7 +219,8 @@ def save_profile_photo(
 def remove_profile_photo(request: Request, session=Depends(staff_session)):
     store, user = staff_store(request), session["user"]
     with store.connect(write=True) as db:
-        db.execute("PRAGMA secure_delete=ON")
+        if not store.mysql:
+            db.execute("PRAGMA secure_delete=ON")
         if db.execute("DELETE FROM staff_profile_photos WHERE user_id=?", (user["id"],)).rowcount:
             store.log("profile_photo_removed", user, db=db)
         return store.account(db, user["id"])

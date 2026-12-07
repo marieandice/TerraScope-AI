@@ -1,0 +1,2 @@
+PyMySQL[rsa]==1.2.4
+sqlglot==30.38.0

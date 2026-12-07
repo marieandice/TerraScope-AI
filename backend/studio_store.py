@@ -16,6 +16,7 @@ import numpy as np
 from PIL import Image
 
 from .config import FRONTEND, ROOT, data_home
+from .mysql_store import mysql_config, mysql_connection
 from .studio_scope import patch_scope
 
 TAXONOMY = json.loads((ROOT / "results/philippines/class_mapping.json").read_text(encoding="utf-8"))
@@ -274,6 +275,7 @@ CREATE TABLE IF NOT EXISTS word_review_events (
 
 class StudioStore:
     def __init__(self, root=None, *, initialize=True):
+        self.mysql = mysql_config() if root is None else None
         self.root = Path(root or os.getenv("TERRASCOPE_DATASET_DIR") or data_home() / "datasets").expanduser().resolve()
         if self.root.is_relative_to(FRONTEND.resolve()):
             raise ValueError("Dataset Studio storage must be outside the public frontend directory.")
@@ -281,6 +283,10 @@ class StudioStore:
         if not initialize:
             return
         self.root.mkdir(parents=True, exist_ok=True)
+        if self.mysql:
+            with self.connect() as db:
+                db.execute("SELECT id FROM write_lock WHERE id=1").fetchone()
+            return
         with self.connect() as connection:
             connection.execute("PRAGMA journal_mode=WAL")
             connection.executescript(SCHEMA)
@@ -407,6 +413,10 @@ class StudioStore:
 
     @contextmanager
     def connect(self, write=False):
+        if self.mysql:
+            with mysql_connection(self.mysql, "studio", write=write) as db:
+                yield db
+            return
         connection = sqlite3.connect(self.db, timeout=20)
         connection.row_factory = sqlite3.Row
         try:

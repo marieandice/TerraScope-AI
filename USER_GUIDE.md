@@ -33,6 +33,14 @@ Open **Explainable AI** with the Philippine ConvNeXt-Tiny selected. Request one 
 3. Use **Offline Review** to export Word batches. Preview the completed import before confirming decisions.
 4. Browse reviewed and pending patches in **Dataset Library**. Researchers can submit authorized contributions. Administrators use **Class Remapping**, **Geographic Split**, and **Export Center** for official preparation. Dataset preparation and model training are separate workflows.
 
+## Inspect collection history in DBeaver
+
+1. Start TerraScope with the [MySQL workspace configured](INSTALLATION.md#mysql-backed-workspace).
+2. In DBeaver, open the MySQL connection for the same server and port. In **Database Navigator**, expand **Databases**, the studio schema (for example `terrascope_studio`), and **Tables**.
+3. Open `jobs` and select its **Data** tab. Filter for `kind = 'collection'` and compare the name and status with **Dataset Studio → Collection History**. Open `patches` to inspect stored patch metadata and review status.
+
+For an academic demonstration, show collection data and use the application to make changes. MySQL stores the records and DBeaver displays them. [DBeaver table and data navigation](https://dbeaver.com/docs/dbeaver/Basic-operations/).
+
 ## Profile settings
 
 Edit your display name or photo, change your password, and inspect your account information and contributions. Use the top navigation for account and theme controls. Sign out when you finish on a shared computer.

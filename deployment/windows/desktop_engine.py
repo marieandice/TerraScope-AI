@@ -28,6 +28,7 @@ def main():
     parser.add_argument("--run-dir", type=Path)
     parser.add_argument("--port", type=int, default=8171)
     parser.add_argument("--create-admin", action="store_true")
+    parser.add_argument("--create-admin-from-stdin", action="store_true")
     args = parser.parse_args()
     data_home = args.data_home.resolve()
     os.environ["TERRASCOPE_DATA_HOME"] = str(data_home)
@@ -35,9 +36,9 @@ def main():
     for key in ("TERRASCOPE_AUTH_DB", "TERRASCOPE_DATASET_DIR", "TERRASCOPE_HTTPS_ORIGIN",
                 "TERRASCOPE_ALLOWED_HOSTS", "TERRASCOPE_AUTH_SECURE_COOKIE", "TERRASCOPE_API_TOKEN"):
         os.environ.pop(key, None)
-    if args.create_admin:
+    if args.create_admin or args.create_admin_from_stdin:
         from tools.create_staff_admin import main as create_admin
-        create_admin()
+        create_admin(from_stdin=args.create_admin_from_stdin)
         return
     if args.run_dir is None or not args.run_dir.is_dir():
         parser.error("The desktop launcher must provide a fresh run directory.")

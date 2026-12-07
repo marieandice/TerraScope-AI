@@ -17,19 +17,25 @@ Developed by Jhanna Candice Marie S. Lauron and Ryvin Lorese A. Chin for CpE Ele
 
 ```mermaid
 flowchart LR
-    B[Browser UI and Leaflet] --> A[FastAPI]
+    B[Browser or Windows desktop launcher] --> A[FastAPI]
     A --> I[Rasterio and patch inference]
     I --> M[PyTorch and timm models]
     I --> E[Grad-CAM and PDF reporting]
     A --> D[Dataset Studio jobs]
     D --> G[Google Earth Engine Sentinel-2]
-    D --> S[SQLite and private patch files]
+    D --> S[Workspace records]
+    D --> F[Private patch files]
     A --> U[Staff sessions and workspaces]
     U --> S
+    S --> SQL[MySQL 8.4]
+    S --> L[SQLite local mode]
+    DB[DBeaver database client] --> SQL
     B --> H[Guest IndexedDB history]
 ```
 
 The frontend uses HTML, CSS and JavaScript. FastAPI serves the API and UI. PyTorch, TorchVision and timm provide inference. Rasterio, Pillow, pyproj and Shapely handle imagery and geometry. SciPy supports geographic splitting and ReportLab generates PDFs.
+
+The academic demonstration uses MySQL 8.4 for staff accounts, saved analyses and Dataset Studio records. The browser and MySQL Windows launcher use the same local FastAPI service. DBeaver connects independently to MySQL so the presenters can inspect tables such as `jobs` and `patches`. A fresh checkout can also run a local SQLite workspace for evaluation. [MySQL and Windows launcher setup](INSTALLATION.md#mysql-backed-workspace)
 
 ## Run locally on Windows
 

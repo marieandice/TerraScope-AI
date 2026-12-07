@@ -28,7 +28,7 @@ from .staff_auth import COOKIE, StaffStudioRoute, staff_store, studio_access
 from .studio_collections import ACTIVE, collection_job, collection_totals, history_query, history_row
 from .studio_geo import BOUNDED_PATCHES, build_plan
 from .studio_queue import (
-    ASSIGNMENT, FOLLOWUP, GROUP, Filters, QueueFilters, ReviewTargets, basic_filters, build_review_queue,
+    ASSIGNMENT, FOLLOWUP, Filters, QueueFilters, ReviewTargets, basic_filters, build_review_queue, review_group_sql,
     current_prediction, invalidate_review_statistics, review_statistics, split_predicate,
 )
 from .studio_split import generate_split, split_details
@@ -727,8 +727,9 @@ def list_patches(request: Request, filters: Annotated[QueueFilters, Query()],
         scope,scope_args = patch_scope(owner)
         edit_scope, edit_args = patch_scope(owner,editable=True)
         queue = build_review_queue(db,filters,version,extra=(scope,),extra_arguments=scope_args)
+        group = review_group_sql(db)
         totals = db.execute(f"""SELECT count(*) AS count,count(*) FILTER (WHERE review_status='Pending') AS pending,
-            count(DISTINCT ({GROUP})) AS groups FROM {queue.source}""",queue.arguments).fetchone()
+            count(DISTINCT ({group})) AS groups FROM {queue.source}""",queue.arguments).fetchone()
         if anchor:
             index = db.execute(f"""WITH ordered AS MATERIALIZED (
                 SELECT patch_id FROM {queue.source} ORDER BY {queue.ordering})
@@ -739,7 +740,7 @@ def list_patches(request: Request, filters: Annotated[QueueFilters, Query()],
         rows = db.execute(f"""SELECT p.*,NOT ({edit_scope}) AS researcher_readonly,
             (SELECT status FROM research_contributions c WHERE c.patch_id=p.patch_id) AS contribution_status,
             {FOLLOWUP} AS review_followup,{ASSIGNMENT} AS offline_assigned,
-            ({GROUP}) AS review_group FROM {queue.source} ORDER BY {queue.ordering} LIMIT ? OFFSET ?""",
+            ({group}) AS review_group FROM {queue.source} ORDER BY {queue.ordering} LIMIT ? OFFSET ?""",
             (*edit_args,*queue.arguments,*queue.order_arguments,size,(page-1)*size))
         output = []
         for row in rows:

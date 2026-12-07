@@ -28,7 +28,6 @@
     ['satellite', 'Sentinel-2 + Earth Engine', 'Surface-reflectance imagery and acquisition metadata.'],
     ['map', 'Rasterio + pyproj', 'GeoTIFF validity, coordinate transforms and geographic footprints.'],
     ['layers', 'Leaflet', 'Interactive maps with satellite and street basemap layers.'],
-    ['database', 'SQLite + IndexedDB', 'SQLite stores private account records and shared dataset metadata. IndexedDB stores guest history in the browser.'],
     ['shield', 'Argon2 + authenticated sessions', 'Password hashing and role-based access to staff tools and workspace records.'],
     ['file-text', 'ReportLab', 'Local PDF analysis reports.'],
   ];
@@ -46,7 +45,8 @@
   const architecture = nodes => `<div class="about-architecture">${nodes.map(([symbol,title,copy], index) => `
     ${index ? '<span class="about-arrow" aria-hidden="true">→</span>' : ''}<div>${icon(symbol)}<strong>${title}</strong><small>${copy}</small></div>`).join('')}</div>`;
 
-  window.renderTerraScopeAbout = (metrics, models) => {
+  window.renderTerraScopeAbout = (metrics, models, database) => {
+    const engine = database === 'MySQL' ? 'MySQL' : 'SQLite';
     const model = models.find(item => item.id === projectModel);
     const evaluation = metrics.find(item => item.id === projectModel);
     const split = evaluation?.dataset_split;
@@ -77,7 +77,7 @@
         <p class="about-flow-heading">Imagery analysis</p>
         ${architecture([['satellite','Imagery inputs','Image upload or Earth Engine'],['zap','FastAPI','Preprocessing and patch extraction'],['cpu','PyTorch','Inference and gradient explanations'],['map','Analysis Workspace','Classification overlays, maps, and PDF reports']])}
         <p class="about-flow-heading">Accounts and private storage</p>
-        ${architecture([['globe','Guest','Public tools and browser history'],['shield','Authenticated session','FastAPI checks role and ownership'],['folder-open','Private workspace','Own analyses, files, places and notifications in SQLite'],['activity','Contribution counts','Personal activity and administrator monitoring']])}
+        ${architecture([['globe','Guest','Public tools and browser history'],['shield','Authenticated session','FastAPI checks role and ownership'],['folder-open','Private workspace',`Own analyses, files, places and notifications in ${engine}`],['activity','Contribution counts','Personal activity and administrator monitoring']])}
         <p class="about-flow-heading">Shared dataset and training</p>
         ${architecture([['satellite','Sentinel-2 collection','Earth Engine and patch quality checks'],['database','Dataset Studio','Private Researcher collection and verification'],['clipboard-list','Administrator approval','Review staged contributions and curate dataset releases'],['cpu','Offline training','Geographically split training data and frozen deployment checkpoint']])}`)}
       ${section('access','Access Levels',cards([
@@ -96,7 +96,8 @@
         `<li>${icon(symbol)}<strong>${title}</strong><span>${copy}</span></li>`).join('')}</ol>`)}
       ${section('method','Research Methodology',`<ol class="about-method">${methodology.map(([title,copy]) =>
         `<li><strong>${title}</strong><p>${copy}</p></li>`).join('')}</ol>`)}
-      ${section('technology','Technologies Used',cards(technologies))}
+      ${section('technology','Technologies Used',cards([...technologies, ['database', `${engine} + IndexedDB`,
+        `${engine} stores private account records and dataset metadata. IndexedDB stores guest history in the browser.`]]))}
       ${section('applications','Applications',cards([
         ['clipboard-list','Education','Teach remote sensing, geographic validation and AI interpretation.'],
         ['sprout','Agriculture','Explore broad cropland and grassland patterns for follow-up research.'],

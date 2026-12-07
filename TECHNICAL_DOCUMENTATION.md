@@ -4,7 +4,11 @@
 
 `backend/main.py` starts FastAPI, serves `frontend/` same-origin, initializes the model registry, and wires analysis, staff and dataset APIs. `frontend/app.js` owns the shell and hash routes. Separate modules handle analysis, geographic maps, Dataset Studio, staff UI, reporting, and theme. Leaflet, fonts and offline geographic data are bundled.
 
-`backend/staff_auth.py` and `backend/workspace.py` store account state and owner-scoped workspaces. The staff SQLite store holds account, session, application, notification, activity and workspace records. Original analysis images and profile photos are private server-side files. Dataset Studio uses its own SQLite database and patch storage under `datasets/`. `TERRASCOPE_DATA_HOME` keeps these runtime stores outside the source tree. Guests keep saved results in browser IndexedDB. SQLite and the Studio scheduler target a local instance with one server process.
+`backend/staff_auth.py` and `backend/workspace.py` manage staff accounts and owner-scoped workspaces. Set `TERRASCOPE_MYSQL_CONFIG` to use MySQL 8.4 through `backend/mysql_store.py`. The staff schema stores accounts, session hashes, notifications, activity, profile photos and workspace records. Dataset Studio uses a second schema for collection jobs, patch metadata, labels and review events. Original analysis and patch imagery live in private files. A workspace without MySQL configuration uses local SQLite stores. Guests keep saved results in browser IndexedDB.
+
+`tools/migrate_mysql.py` snapshots both SQLite databases, loads their records into empty MySQL schemas and verifies the copied rows. MySQL schema definitions and Dataset Studio triggers are in `backend/mysql_schema/`. DBeaver is an independent client for inspecting the database tables. FastAPI and the Studio scheduler connect to MySQL directly.
+
+The MySQL Windows launcher in `deployment/windows/` opens the loopback application in WebView2 and checks that the service reports MySQL before loading the interface. It can start the local services using the existing project installation. [Installation and launcher build instructions](INSTALLATION.md#mysql-backed-workspace).
 
 ## Model and inference
 

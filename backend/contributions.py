@@ -1,7 +1,7 @@
 """Read-only personal aggregates over staff audit and Dataset Studio records."""
 
 import sqlite3
-from contextlib import closing
+from contextlib import closing, contextmanager
 from datetime import date
 from typing import Literal
 
@@ -101,6 +101,20 @@ METRICS = {
 }
 
 
+@contextmanager
+def contribution_connection(staff, studio):
+    if staff.mysql:
+        with staff.connect() as db:
+            yield db, bool(studio and studio.mysql)
+        return
+    with closing(sqlite3.connect(staff.path.as_uri() + "?mode=ro", uri=True, timeout=5)) as db:
+        db.row_factory = sqlite3.Row
+        have_studio = bool(studio and studio.db.is_file())
+        if have_studio:
+            db.execute("ATTACH DATABASE ? AS studio_source", (studio.db.as_uri() + "?mode=ro",))
+        yield db, have_studio
+
+
 def contribution_data(request, user, offset=None, *, summary_only=False, start=None, end=None, kind=None, monitoring=False):
     staff = staff_store(request)
     studio = getattr(request.app.state, "studio_store", None)
@@ -108,11 +122,7 @@ def contribution_data(request, user, offset=None, *, summary_only=False, start=N
     arguments = {"owner": user["id"], "admin": admin, "limit": 5 if offset is None else 25, "offset": offset or 0,
                  "start": start.isoformat() if start else None, "end": end.isoformat() if end else None, "kind": kind,
                  "shared_counts": True}
-    with closing(sqlite3.connect(staff.path.as_uri() + "?mode=ro", uri=True, timeout=5)) as db:
-        db.row_factory = sqlite3.Row
-        have_studio = bool(studio and studio.db.is_file())
-        if have_studio:
-            db.execute("ATTACH DATABASE ? AS studio_source", (studio.db.as_uri() + "?mode=ro",))
+    with contribution_connection(staff, studio) as (db, have_studio):
         source = STAFF_EVENTS
         union = ""
         if have_studio:

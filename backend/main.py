@@ -176,6 +176,7 @@ def health():
         "device": app.state.device.type,
         "default_model": app.state.default_model,
         "available_models": len(app.state.classifiers),
+        "database_engine": "MySQL" if getattr(getattr(app.state, "staff_store", None), "mysql", None) else "SQLite",
     }
 
 

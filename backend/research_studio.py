@@ -96,13 +96,13 @@ def decide(decision: Decision, request: Request, actor=Depends(administrator)):
     ids = sorted(set(decision.ids))
     store = studio(request)
     with store.connect(write=True) as db:
-        rows = db.execute("""UPDATE research_contributions SET status=?,updated_at=?,decided_by=?,decision_note=?
-            WHERE status='submitted' AND patch_id IN (SELECT value FROM json_each(?))
-            AND patch_id IN (SELECT patch_id FROM single_label_annotations WHERE review_status='Accepted' AND human_verified_label IS NOT NULL)
-            RETURNING owner_id""",
-            (decision.action,now(),actor["id"],decision.note.strip(),encode(ids))).fetchall()
+        eligible = """WHERE status='submitted' AND patch_id IN (SELECT value FROM json_each(?))
+            AND patch_id IN (SELECT patch_id FROM single_label_annotations WHERE review_status='Accepted' AND human_verified_label IS NOT NULL)"""
+        rows = db.execute("SELECT owner_id FROM research_contributions " + eligible, (encode(ids),)).fetchall()
         if len(rows) != len(ids):
             raise HTTPException(409,"One or more selected submissions already changed. Refresh the list.")
+        db.execute("UPDATE research_contributions SET status=?,updated_at=?,decided_by=?,decision_note=? " + eligible,
+                   (decision.action, now(), actor["id"], decision.note.strip(), encode(ids)))
         affected = {}
         for row in rows:
             affected[row["owner_id"]] = affected.get(row["owner_id"],0) + 1
